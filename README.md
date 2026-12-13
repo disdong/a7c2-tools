@@ -2,443 +2,443 @@
 
 # 索尼云创 · A7C II Tools
 
-**English** · [简体中文](README.zh-CN.md)
+**한국어** · [English](README.en.md) · [简体中文](README.zh-CN.md)
 
-A desktop tool for the **Sony A7C II (ILCE-7CM2)**: build card-update firmware and configure FL2/FL3, custom Creative Looks, mechanical/electronic shutter audio and Vertical Display.
+**Sony A7C II (ILCE-7CM2)** 용 데스크톱 도구입니다. 카드 업데이트용 펌웨어를 생성하고 FL2/FL3, 커스텀 크리에이티브 룩, 기계식/전자식 셔터음, 세로 표시(Vertical Display)를 설정합니다.
 
-[Download latest](https://github.com/QAQLeonard/a7c2-tools/releases/latest) · [Changelog](docs/en/changelog.md) · [Sony Imaging Cloud](https://sony.leonardsaikou.top)
+[최신 버전 다운로드](https://github.com/QAQLeonard/a7c2-tools/releases/latest) · [변경 내역](docs/en/changelog.md) · [Sony Imaging Cloud](https://sony.leonardsaikou.top)
 
 > [!WARNING]
 >
-> ### Read before use · Disclaimer
+> ### 사용 전 필독 · 면책 조항
 >
-> **This is an unofficial, independent research tool for learning and technical discussion. It is not affiliated with, authorized or endorsed by Sony.**
+> **이 도구는 학습과 기술 토론을 위한 비공식·독립 연구 도구입니다. Sony와 제휴 관계가 아니며, Sony의 승인이나 보증을 받지 않았습니다.**
 >
-> ### Important: the camera may be bricked, and recovery is not guaranteed
+> ### 중요: 카메라가 벽돌이 될 수 있으며, 복구는 보장되지 않습니다
 >
-> **Modifications can cause boot failure, repeated restarts, crashes during capture or playback, malfunctions or data loss. They may affect official updates, warranty or repairs, and may require paid repair or mainboard replacement.**
+> **개조로 인해 부팅 실패, 반복 재시작, 촬영이나 재생 중 멈춤, 오작동 또는 데이터 손실이 발생할 수 있습니다. 공식 업데이트, 보증 또는 수리에 영향을 줄 수 있으며, 유료 수리나 메인보드 교체가 필요할 수 있습니다.**
 >
-> **Successful writes, complete readback and passing offline tests do not establish boot safety or stability in every mode. Name, icon and other display-resource changes also carry risks. Not every feature combination has completed physical camera acceptance.**
+> **쓰기 성공, 완전한 되읽기(readback), 오프라인 테스트 통과가 모든 모드에서의 부팅 안전성이나 안정성을 입증하지는 않습니다. 이름, 아이콘 등 표시 리소스 변경에도 위험이 따릅니다. 모든 기능 조합이 실제 카메라 검수를 마친 것은 아닙니다.**
 >
-> **One-click recovery is not a complete system reinstallation and may not recover the camera. Backups, camera initialization and official updates do not guarantee recovery either. On an error, disconnect or unknown result, stop writing, preserve diagnostics and do not repeatedly start installation or recovery.**
+> **원클릭 복구는 완전한 시스템 재설치가 아니며, 카메라를 복구하지 못할 수도 있습니다. 백업, 카메라 초기화, 공식 업데이트 역시 복구를 보장하지 않습니다. 오류, 연결 끊김 또는 결과를 알 수 없는 상황이 발생하면 쓰기를 중단하고, 진단 정보를 보존하며, 설치나 복구를 반복해서 시작하지 마십시오.**
 >
-> ### No commercial use or profit-making
+> ### 상업적 이용 및 영리 행위 금지
 >
-> **All commercial use and profit-making are prohibited. The author explicitly opposes paid flashing, paid remote installation, resale or paid bundles of the tool, paid unlocking, selling activation keys/dongles, and hardware bundles for profit. This project is provided free of charge. The author offers no paid flashing service and has not authorized anyone to offer these paid services in the author's name.**
+> **모든 상업적 이용과 영리 행위를 금지합니다. 작성자는 유료 플래싱, 유료 원격 설치, 도구의 재판매나 유료 번들, 유료 잠금 해제, 활성화 키/동글 판매, 영리 목적의 하드웨어 번들에 명확히 반대합니다. 이 프로젝트는 무료로 제공됩니다. 작성자는 유료 플래싱 서비스를 제공하지 않으며, 누구에게도 작성자 이름으로 이러한 유료 서비스를 제공하도록 허가하지 않았습니다.**
 >
-> ### Do not impersonate Sony or claim author authorization
+> ### Sony 사칭 및 작성자 승인 주장 금지
 >
-> **The author has never authorized anyone to offer paid services, advertise or promise warranty coverage in the author's or Sony's official name. Do not impersonate Sony, the author or an authorized service provider. Third-party fees imply no author involvement, approval, endorsement or guarantee.**
+> **작성자는 누구에게도 작성자 또는 Sony 공식 명의로 유료 서비스를 제공하거나, 광고하거나, 보증 적용을 약속하도록 허가한 적이 없습니다. Sony, 작성자 또는 공인 서비스 제공자를 사칭하지 마십시오. 제3자가 비용을 받는다고 해서 작성자가 관여하거나 승인·보증한다는 의미는 아닙니다.**
 >
-> **Only operate a device you lawfully own or for which the owner has given explicit permission. Back up important data. Do not proceed if you cannot accept device damage and repair costs.**
+> **본인이 합법적으로 소유한 기기, 또는 소유자의 명시적 허락을 받은 기기에서만 작업하십시오. 중요한 데이터는 백업하십시오. 기기 손상과 수리 비용을 감수할 수 없다면 진행하지 마십시오.**
 >
-> **Original project code in this distribution uses [PolyForm Noncommercial License 1.0.0](LICENSE). See [Sources and licenses](docs/en/notices.md) for scope and third-party rights. This statement does not exclude liability that cannot lawfully be excluded.**
+> **이 배포본의 프로젝트 고유 코드는 [PolyForm Noncommercial License 1.0.0](LICENSE)을 따릅니다. 적용 범위와 제3자 권리는 [출처 및 라이선스](docs/en/notices.md)를 참고하십시오. 이 고지는 법적으로 배제할 수 없는 책임까지 배제하지 않습니다.**
 >
-> **[Read the full risk notice and use statement](docs/en/notices.md#risk-notice-and-use-statement)**
+> **[전체 위험 고지 및 이용 안내 읽기](docs/en/notices.md#risk-notice-and-use-statement)**
 
-## Supported cameras
+## 지원 카메라
 
 > [!IMPORTANT]
-> **This tool supports only the Sony A7C II (ILCE-7CM2) on firmware 2.01.** It does **not** work on any other model, including the original A7C, the A7 IV, A7CR, A7R V, A6700 and A7 V. The app refuses to connect to them; please don't try.
+> **이 도구는 펌웨어 2.01의 Sony A7C II (ILCE-7CM2)만 지원합니다.** 초대 A7C, A7 IV, A7CR, A7R V, A6700, A7 V를 포함한 다른 기종에서는 **작동하지 않습니다.** 앱이 해당 기종의 연결을 거부하니 시도하지 마십시오.
 
-The following independent projects and research resources are grouped by camera. Refer to each project's own documentation for its supported scope, usage and risks.
+아래는 기종별로 정리한 독립 프로젝트와 연구 자료입니다. 지원 범위, 사용법, 위험은 각 프로젝트의 문서를 참고하십시오.
 
-| Camera | Projects | What they cover |
+| 카메라 | 프로젝트 | 다루는 내용 |
 | --- | --- | --- |
-| **A7R V** | [Michael (Hearts-Ace) / sony-a7r5-custom-firmware](https://github.com/Hearts-Ace/sony-a7r5-custom-firmware) | Custom firmware, FL2/FL3, look and audio resources, and RAW color research; a major source for this project's color fitting and operators. |
-| **A7 IV** | [Erlla/sony-a7m4-custom-firmware](https://github.com/Erlla/sony-a7m4-custom-firmware)<br>[happyfrog2026/a7m4-color-research](https://github.com/happyfrog2026/a7m4-color-research)<br>[happyfrog2026/a74-recovery-tools](https://github.com/happyfrog2026/a74-recovery-tools)<br>[Itinerary200/a7m4-lut](https://github.com/Itinerary200/a7m4-lut)<br>[DavidBuchanan314/ILCE-7M4-RE](https://github.com/DavidBuchanan314/ILCE-7M4-RE) | Firmware customization and card updates; color pipelines, custom looks, names/icons and electronic shutter audio; backup/recovery tools; multi-space LUT conversion; low-level reverse engineering and Fastboot. |
-| **A7CR** | [lzh2016zzz/a7cr-fl23-research](https://github.com/lzh2016zzz/a7cr-fl23-research)<br>[injectiver/a7cr-creative-look-tools](https://github.com/injectiver/a7cr-creative-look-tools) | FL2/FL3 porting; research tools for native/custom looks, macOS USB handling and RAW/JPEG diagnostics. |
-| **A7C II** | [SONY-FW/a7c2-re](https://github.com/SONY-FW/a7c2-re)<br>[chocotan/a7c2-qemu](https://github.com/chocotan/a7c2-qemu)<br>[MDHan/a7c2-fl23-macos](https://github.com/MDHan/a7c2-fl23-macos)<br>[YuuLuo/a7c2-service-preload](https://github.com/YuuLuo/a7c2-service-preload) | Firmware, boot-chain and updater research; an independent QEMU emulator; macOS FL2/FL3 adaptation; USB service authentication and temporary code-execution research. |
-| **A6700** | [xyzhangxin/sony-a6700-powerful](https://github.com/xyzhangxin/sony-a6700-powerful) | Powerful6700 feature tools, custom shutter audio, USB maintenance protocols and Pico/Fastboot backup research. |
-| **A7 V** | [751K/sony-a7m5-looks · Sony Look Bridge](https://github.com/751K/sony-a7m5-looks) | Photo-development and Creative Look profiles, S-Log3 video LUTs, DCTLs and ARW decoding research covering multiple Sony models. |
+| **A7R V** | [Michael (Hearts-Ace) / sony-a7r5-custom-firmware](https://github.com/Hearts-Ace/sony-a7r5-custom-firmware) | 커스텀 펌웨어, FL2/FL3, 룩·오디오 리소스, RAW 색상 연구. 이 프로젝트의 색상 피팅과 연산자의 주요 출처입니다. |
+| **A7 IV** | [Erlla/sony-a7m4-custom-firmware](https://github.com/Erlla/sony-a7m4-custom-firmware)<br>[happyfrog2026/a7m4-color-research](https://github.com/happyfrog2026/a7m4-color-research)<br>[happyfrog2026/a74-recovery-tools](https://github.com/happyfrog2026/a74-recovery-tools)<br>[Itinerary200/a7m4-lut](https://github.com/Itinerary200/a7m4-lut)<br>[DavidBuchanan314/ILCE-7M4-RE](https://github.com/DavidBuchanan314/ILCE-7M4-RE) | 펌웨어 커스터마이징과 카드 업데이트, 색상 파이프라인, 커스텀 룩, 이름/아이콘, 전자 셔터음, 백업/복구 도구, 다중 색공간 LUT 변환, 저수준 리버스 엔지니어링과 Fastboot. |
+| **A7CR** | [lzh2016zzz/a7cr-fl23-research](https://github.com/lzh2016zzz/a7cr-fl23-research)<br>[injectiver/a7cr-creative-look-tools](https://github.com/injectiver/a7cr-creative-look-tools) | FL2/FL3 이식, 기본/커스텀 룩 연구 도구, macOS USB 처리, RAW/JPEG 진단. |
+| **A7C II** | [SONY-FW/a7c2-re](https://github.com/SONY-FW/a7c2-re)<br>[chocotan/a7c2-qemu](https://github.com/chocotan/a7c2-qemu)<br>[MDHan/a7c2-fl23-macos](https://github.com/MDHan/a7c2-fl23-macos)<br>[YuuLuo/a7c2-service-preload](https://github.com/YuuLuo/a7c2-service-preload) | 펌웨어·부트 체인·업데이터 연구, 독립 QEMU 에뮬레이터, macOS용 FL2/FL3 적용, USB 서비스 인증과 임시 코드 실행 연구. |
+| **A6700** | [xyzhangxin/sony-a6700-powerful](https://github.com/xyzhangxin/sony-a6700-powerful) | Powerful6700 기능 도구, 커스텀 셔터음, USB 유지보수 프로토콜, Pico/Fastboot 백업 연구. |
+| **A7 V** | [751K/sony-a7m5-looks · Sony Look Bridge](https://github.com/751K/sony-a7m5-looks) | 여러 Sony 기종을 아우르는 사진 현상용·크리에이티브 룩 프로필, S-Log3 영상용 LUT, DCTL, ARW 디코딩 연구. |
 
-**Community:** [Telegram (recommended)](https://t.me/sonyfwlab) · [Discord](https://discord.gg/SwPdfSd9c)
-**Author:** Xiaohongshu [QAQLeonard（读研版）](https://www.xiaohongshu.com/user/profile/660501f7000000000600d03c) · Douyin **LeonardZ** (ID `90860261487`)
+**커뮤니티:** [Telegram (권장)](https://t.me/sonyfwlab) · [Discord](https://discord.gg/SwPdfSd9c)
+**작성자:** 샤오훙수 [QAQLeonard（读研版）](https://www.xiaohongshu.com/user/profile/660501f7000000000600d03c) · 더우인 **LeonardZ** (ID `90860261487`)
 
 > [!IMPORTANT]
-> This tool modifies programs and settings in the camera firmware. Read the whole [step-by-step guide](#step-by-step-guide) before you start. If the app reports an error, **export a diagnostic bundle first. Do not keep retrying the write.**
+> 이 도구는 카메라 펌웨어 안의 프로그램과 설정을 수정합니다. 시작하기 전에 [단계별 가이드](#단계별-가이드) 전체를 읽으십시오. 앱이 오류를 보고하면 **먼저 진단 패키지를 내보내십시오. 쓰기를 계속 재시도하지 마십시오.**
 
-Each normal app launch shows a risk summary and requires manually accepting it before the interface opens. The linked [risk notice and use statement](docs/en/notices.md#risk-notice-and-use-statement) provides the full text. The tool is free and unofficial. The author opposes paid flashing and prohibits false claims of Sony/author authorization. Original project code uses the standard PolyForm Noncommercial License 1.0.0; third-party and earlier licenses are retained.
+앱을 정상적으로 실행할 때마다 위험 요약이 표시되며, 직접 동의해야 인터페이스가 열립니다. 전문은 링크된 [위험 고지 및 이용 안내](docs/en/notices.md#risk-notice-and-use-statement)에서 볼 수 있습니다. 이 도구는 무료이며 비공식입니다. 작성자는 유료 플래싱에 반대하며, Sony나 작성자의 승인을 거짓으로 주장하는 행위를 금지합니다. 프로젝트 고유 코드는 표준 PolyForm Noncommercial License 1.0.0을 따르며, 제3자 및 이전 라이선스는 그대로 유지됩니다.
 
-**Firmware source:** obtain the official **ILCE-7CM2 2.01 `BODYDATA.DAT`** from Sony to build installation or recovery firmware. Packages do not include complete official firmware or original voice packs. First Trust retains the original same-body public-key recovery record; keep it safe.
+**펌웨어 원본:** 설치용 또는 복구용 펌웨어를 만들려면 Sony에서 공식 **ILCE-7CM2 2.01 `BODYDATA.DAT`** 를 받으십시오. 배포 패키지에는 완전한 공식 펌웨어나 원본 음성 팩이 포함되어 있지 않습니다. 최초 신뢰 등록(First Trust) 시 같은 바디의 원본 공개키 복구 기록이 보관되니 안전하게 간직하십시오.
 
-The interface is in Simplified Chinese. Button names below are given in Chinese with an English translation, so you can match them on screen.
+인터페이스는 중국어 간체로 되어 있습니다. 아래에서는 화면과 대조할 수 있도록 버튼 이름을 중국어로 표기하고 한국어 번역을 함께 적었습니다.
 
-## Contents
+## 목차
 
-- [Supported cameras](#supported-cameras)
-- [What it does](#what-it-does)
-- [Download and requirements](#download-and-requirements)
-- [Before you start](#before-you-start)
-- [Step-by-step guide](#step-by-step-guide)
-  - [Step 1: Install the drivers (Windows)](#step-1-install-the-drivers-windows)
-  - [Driver errors: uninstall, then reinstall](#driver-errors-uninstall-then-reinstall)
-  - [Still failing: install with Zadig](#still-failing-install-with-zadig)
-  - [Step 2: Generate firmware](#step-2-generate-firmware)
-  - [Step 3: First Trust and pre-flash settings](#step-3-first-trust-and-pre-flash-settings)
-  - [Step 4: Card update and checks](#step-4-card-update-and-checks)
-- [Using each feature on its own](#using-each-feature-on-its-own)
-- [Troubleshooting](#troubleshooting)
-- [Verification status](#verification-status)
-- [Command line and development](#command-line-and-development)
-- [Release history](#release-history)
-- [Credits and licenses](#credits-and-licenses)
-- [Film look comparisons](#film-look-comparisons)
-- [Acknowledgements](#acknowledgements)
-- [Sponsor](#sponsor)
+- [지원 카메라](#지원-카메라)
+- [주요 기능](#주요-기능)
+- [다운로드 및 요구 사항](#다운로드-및-요구-사항)
+- [시작하기 전에](#시작하기-전에)
+- [단계별 가이드](#단계별-가이드)
+  - [1단계: 드라이버 설치 (Windows)](#1단계-드라이버-설치-windows)
+  - [드라이버 오류: 제거 후 재설치](#드라이버-오류-제거-후-재설치)
+  - [그래도 안 될 때: Zadig로 설치](#그래도-안-될-때-zadig로-설치)
+  - [2단계: 펌웨어 생성](#2단계-펌웨어-생성)
+  - [3단계: 최초 신뢰 등록 및 플래싱 전 설정](#3단계-최초-신뢰-등록-및-플래싱-전-설정)
+  - [4단계: 카드 업데이트 및 확인](#4단계-카드-업데이트-및-확인)
+- [기능별 개별 사용](#기능별-개별-사용)
+- [문제 해결](#문제-해결)
+- [검증 현황](#검증-현황)
+- [명령줄 및 개발](#명령줄-및-개발)
+- [릴리스 내역](#릴리스-내역)
+- [출처 및 라이선스](#출처-및-라이선스)
+- [필름 룩 비교](#필름-룩-비교)
+- [감사의 말](#감사의-말)
+- [후원](#후원)
 
-## What it does
+## 주요 기능
 
-| Feature | Description |
+| 기능 | 설명 |
 | --- | --- |
-| **Installation guide** | Prepare drivers, generate firmware, install trust and write settings, then update from the SD card. macOS skips driver installation. |
-| **FL2 / FL3** | Choose whether to include these two Creative Looks when generating firmware. |
-| **Custom Creative Looks** | Writes `.a7look` files into custom slots 1–6 with your own names, or resets slots to ST. Slots you don't list stay unchanged. |
-| **Look conversion** | Produces paired `.a7look` and `.dcp` files offline, without Lightroom. Packages include six icon-bearing A7Look files; get other looks and DCPs from Sony Imaging Cloud. |
-| **Lightroom plugin** | When you import RAW files, applies the DCP that matches the custom slot used for each shot. |
-| **Shutter speaker sounds** | Independent mechanical/electronic on/off controls; custom audio can target mechanical only, electronic only or both. |
-| **Vertical Display** | Rotates shooting information and icons when the camera is held vertically. The full MENU does not rotate. |
-| **Restore factory functions** | Generate a recovery DAT from official firmware, prepare the upgrade version, then update manually from the SD card. |
+| **설치 가이드** | 드라이버 준비 → 펌웨어 생성 → 신뢰 등록 및 설정 쓰기 → SD 카드로 업데이트. macOS는 드라이버 설치를 건너뜁니다. |
+| **FL2 / FL3** | 펌웨어를 생성할 때 이 두 크리에이티브 룩을 포함할지 선택합니다. |
+| **커스텀 크리에이티브 룩** | `.a7look` 파일을 원하는 이름으로 커스텀 슬롯 1~6에 쓰거나, 슬롯을 ST로 초기화합니다. 지정하지 않은 슬롯은 그대로 유지됩니다. |
+| **룩 변환** | Lightroom 없이 오프라인으로 `.a7look`과 `.dcp` 파일을 한 쌍으로 만듭니다. 패키지에는 아이콘이 포함된 A7Look 파일 6개가 들어 있으며, 다른 룩과 DCP는 Sony Imaging Cloud에서 받을 수 있습니다. |
+| **Lightroom 플러그인** | RAW 파일을 가져올 때, 각 사진을 촬영한 커스텀 슬롯에 맞는 DCP를 적용합니다. |
+| **셔터 스피커 소리** | 기계식/전자식 소리를 각각 켜고 끌 수 있습니다. 커스텀 오디오는 기계식만, 전자식만 또는 둘 다에 적용할 수 있습니다. |
+| **세로 표시 (Vertical Display)** | 카메라를 세로로 들면 촬영 정보와 아이콘이 회전합니다. 전체 MENU는 회전하지 않습니다. |
+| **공장 기능 복원** | 공식 펌웨어로 복구용 DAT를 생성하고 업그레이드 버전을 준비한 뒤, SD 카드로 직접 업데이트합니다. |
 
-## Download and requirements
+## 다운로드 및 요구 사항
 
-| System | Download | Notes |
+| 시스템 | 다운로드 | 참고 |
 | --- | --- | --- |
-| **Windows 10/11 x64** | `A7C2Tools-Windows-x64.zip` from [Releases](https://github.com/QAQLeonard/a7c2-tools/releases) | Extract the whole archive and run `A7C2Tools.exe`. Keep the `_internal` and `Profiles` folders next to it; don't copy the EXE out on its own. No Python install needed. |
-| **macOS 14+ (Apple Silicon)** | `A7C2Tools-macOS-arm64.dmg` from [Releases](https://github.com/QAQLeonard/a7c2-tools/releases) | Drag the app into Applications. It isn't signed by a developer, so allow it once under System Settings → Privacy & Security. No Intel build. **USB on a real Mac has not been verified yet.** |
+| **Windows 10/11 x64** | [Releases](https://github.com/QAQLeonard/a7c2-tools/releases)의 `A7C2Tools-Windows-x64.zip` | 압축을 전부 풀고 `A7C2Tools.exe`를 실행합니다. `_internal`과 `Profiles` 폴더를 실행 파일 옆에 그대로 두십시오. EXE만 따로 복사하면 안 됩니다. Python 설치는 필요 없습니다. |
+| **macOS 14+ (Apple Silicon)** | [Releases](https://github.com/QAQLeonard/a7c2-tools/releases)의 `A7C2Tools-macOS-arm64.dmg` | 앱을 응용 프로그램 폴더로 드래그합니다. 개발자 서명이 없으므로 시스템 설정 → 개인정보 보호 및 보안에서 한 번 허용해야 합니다. Intel 빌드는 없습니다. **실제 Mac에서의 USB 동작은 아직 검증되지 않았습니다.** |
 
-Packages include six icon-bearing `.a7look` files for the camera. Get other looks and `.dcp` profiles for Lightroom RAW development from [Sony Imaging Cloud](https://sony.leonardsaikou.top).
+패키지에는 카메라용 아이콘이 포함된 `.a7look` 파일 6개가 들어 있습니다. 다른 룩과 Lightroom RAW 현상용 `.dcp` 프로필은 [Sony Imaging Cloud](https://sony.leonardsaikou.top)에서 받으십시오.
 
-Firmware generation uses bundled tools. Windows needs no WSL, Ubuntu or separate Python installation; macOS needs no separate Python or Homebrew installation.
+펌웨어 생성에는 내장 도구를 사용합니다. Windows는 WSL, Ubuntu, 별도 Python 설치가 필요 없고, macOS도 별도 Python이나 Homebrew 설치가 필요 없습니다.
 
-Camera: **ILCE-7CM2 on firmware 2.01**. No other model or firmware version is supported.
+카메라: **펌웨어 2.01의 ILCE-7CM2**. 다른 기종이나 펌웨어 버전은 지원하지 않습니다.
 
-## Before you start
+## 시작하기 전에
 
-- **Battery:** at least 50%. The app asks you to confirm power before every write.
-- **Cable:** use a USB cable that carries data, plugged straight into the computer (avoid docks and hubs). Connect one camera at a time.
-- **USB mode:** set the camera's USB connection to **Mass Storage**.
-- **Expected message:** while connecting or switching drivers, the camera may show **"Please check the connected device"** and the computer may not show a drive letter. Both are normal. Judge success by the app's progress and log, not by that message; don't unplug the cable or reinstall drivers because of it.
-- **During a write:** while the app shows a task running, don't unplug the cable, power off the camera or close the app. Act only after the app says reading and writing have ended.
-- **Opening the app** never connects to or writes the camera by itself.
+- **배터리:** 50% 이상. 앱이 쓰기 전마다 전원 상태를 확인하도록 요청합니다.
+- **케이블:** 데이터 전송이 되는 USB 케이블을 컴퓨터에 직접 연결하십시오(도크나 허브는 피하십시오). 카메라는 한 번에 한 대만 연결합니다.
+- **USB 모드:** 카메라의 USB 연결을 **대용량 저장장치(Mass Storage)** 로 설정합니다.
+- **정상적인 메시지:** 연결 중이거나 드라이버를 전환하는 동안 카메라에 **"연결된 기기를 확인하십시오(Please check the connected device)"** 가 표시되고, 컴퓨터에 드라이브 문자가 나타나지 않을 수 있습니다. 둘 다 정상입니다. 이 메시지가 아니라 앱의 진행 상태와 로그로 성공 여부를 판단하십시오. 이 메시지 때문에 케이블을 뽑거나 드라이버를 재설치하지 마십시오.
+- **쓰기 중:** 앱에 작업이 진행 중으로 표시되는 동안에는 케이블을 뽑거나, 카메라 전원을 끄거나, 앱을 닫지 마십시오. 앱이 읽기와 쓰기가 끝났다고 알린 뒤에만 조작하십시오.
+- **앱을 여는 것**만으로는 카메라에 연결하거나 쓰지 않습니다.
 
 > [!NOTE]
-> **After saving looks or audio**, follow the app's cold-reload instructions to load the new content:
+> **룩이나 오디오를 저장한 후에는** 앱의 콜드 리로드(cold reload) 안내에 따라 새 내용을 불러오십시오.
 >
-> 1. Unplug USB and any other external power.
-> 2. Wait for the access light to stop blinking.
-> 3. Switch the camera OFF and wait for the screen and access light to go dark.
-> 4. Remove the battery and wait **at least one minute**.
-> 5. Put the battery back and switch the camera on.
+> 1. USB와 기타 외부 전원을 분리합니다.
+> 2. 액세스 램프 깜빡임이 멈출 때까지 기다립니다.
+> 3. 카메라를 끄고 화면과 액세스 램프가 꺼질 때까지 기다립니다.
+> 4. 배터리를 빼고 **최소 1분** 기다립니다.
+> 5. 배터리를 다시 넣고 카메라를 켭니다.
 >
-> Switching off and on again is not a cold reload. **Pre-flash settings are different: keep the camera on and start the card update immediately. If you restart first, write the settings again.**
+> 전원을 껐다 켜는 것은 콜드 리로드가 아닙니다. **플래싱 전 설정은 다릅니다. 카메라를 켠 상태로 두고 즉시 카드 업데이트를 시작하십시오. 먼저 재시작했다면 설정을 다시 써야 합니다.**
 
-## Step-by-step guide
+## 단계별 가이드
 
-Follow the default installation guide: **prepare drivers → generate firmware → First Trust → write settings and update from the SD card**. macOS starts with firmware generation.
+기본 설치 가이드를 따르십시오: **드라이버 준비 → 펌웨어 생성 → 최초 신뢰 등록 → 설정 쓰기 후 SD 카드로 업데이트**. macOS는 펌웨어 생성부터 시작합니다.
 
-### Step 1: Install the drivers (Windows)
+### 1단계: 드라이버 설치 (Windows)
 
-The app talks to the camera through two USB identities: normal Mass Storage `054C:0E8A`, and the authenticated service connection `054C:0336`. Both need a WinUSB driver.
+앱은 두 가지 USB 식별자로 카메라와 통신합니다. 일반 대용량 저장장치 `054C:0E8A`와, 인증된 서비스 연결 `054C:0336`입니다. 둘 다 WinUSB 드라이버가 필요합니다.
 
-1. Turn on the camera, choose Mass Storage and connect it to the computer.
-2. Open **高级设置 (Advanced settings)** in the left sidebar.
-3. Click **检测相机与驱动 (Detect camera & drivers)**. The log should show `054C:0E8A`. If it doesn't, check the cable and the USB mode.
-4. Click **准备两阶段驱动并测试连接 (Prepare two-stage drivers & test connection)**:
-   - The app prepares administrator rights and its installer before handling `0E8A` and switching modes. Windows PnP detection triggers automatic driver setup when `0336` appears.
-   - Approve the administrator prompt before the mode switch. Driver installation time does not consume the subsequent interface re-enumeration window; there is no need to race Device Manager.
-   - An identity that already has a usable driver (WinUSB, libusbK or libusb0) is kept as it is.
-   - The camera may show "Please check the connected device" during this step. That's expected.
-5. You're done when the log says **"服务连接成功，驱动准备结束" (service connection succeeded; driver setup finished)**. This step **does not write the camera firmware**.
-6. **Recommended:** before your first write, click **检测 USB 连接稳定性（只读）(Check USB stability, read-only)** to test the cable and port.
-   - The check runs for **at least 2 minutes**. It repeatedly reads the camera's two program files (the same files a write reads back in full) and compares every round with the first, byte for byte.
-   - Any read error, any mismatch, or any single read taking longer than 20 seconds fails the check.
-   - It only reads and never writes to the camera.
-   - If the connection drops during a write or readback, the result can become "unknown", which is hard to recover from. Confirm the connection is stable before you write.
-   - If the check fails, try another cable or a USB port on the back of the computer until it passes.
-   - Passing doesn't guarantee the connection will never drop during a write. Keep the cable and power steady while writing.
+1. 카메라를 켜고 대용량 저장장치를 선택한 다음 컴퓨터에 연결합니다.
+2. 왼쪽 사이드바에서 **高级设置 (고급 설정)** 을 엽니다.
+3. **检测相机与驱动 (카메라 및 드라이버 감지)** 를 클릭합니다. 로그에 `054C:0E8A`가 표시되어야 합니다. 표시되지 않으면 케이블과 USB 모드를 확인하십시오.
+4. **准备两阶段驱动并测试连接 (2단계 드라이버 준비 및 연결 테스트)** 를 클릭합니다.
+   - 앱은 `0E8A`를 처리하고 모드를 전환하기 전에 관리자 권한과 설치 프로그램을 준비합니다. `0336`이 나타나면 Windows PnP 감지가 드라이버 설정을 자동으로 시작합니다.
+   - 모드 전환 전에 관리자 권한 요청을 승인하십시오. 드라이버 설치 시간은 이후 인터페이스 재열거 대기 시간을 잡아먹지 않으므로, 장치 관리자와 속도 경쟁을 할 필요가 없습니다.
+   - 이미 사용 가능한 드라이버(WinUSB, libusbK 또는 libusb0)가 있는 식별자는 그대로 유지됩니다.
+   - 이 단계에서 카메라에 "연결된 기기를 확인하십시오"가 표시될 수 있습니다. 정상입니다.
+5. 로그에 **"服务连接成功，驱动准备结束" (서비스 연결 성공, 드라이버 준비 완료)** 가 표시되면 끝입니다. 이 단계는 **카메라 펌웨어에 쓰지 않습니다.**
+6. **권장:** 처음 쓰기 전에 **检测 USB 连接稳定性（只读）(USB 연결 안정성 검사, 읽기 전용)** 을 클릭해 케이블과 포트를 테스트하십시오.
+   - 검사는 **최소 2분** 동안 진행됩니다. 카메라의 프로그램 파일 두 개(쓰기 후 전체 되읽기 때 읽는 바로 그 파일)를 반복해서 읽고, 매 회차를 첫 회차와 바이트 단위로 비교합니다.
+   - 읽기 오류, 불일치, 또는 한 번의 읽기가 20초를 넘기면 검사 실패입니다.
+   - 읽기만 하며 카메라에 쓰지 않습니다.
+   - 쓰기나 되읽기 중에 연결이 끊기면 결과가 "알 수 없음"이 될 수 있고, 이는 복구하기 어렵습니다. 쓰기 전에 연결이 안정적인지 확인하십시오.
+   - 검사에 실패하면 통과할 때까지 다른 케이블이나 컴퓨터 뒷면의 USB 포트를 사용해 보십시오.
+   - 통과했다고 해서 쓰기 중 연결이 절대 끊기지 않는다는 보장은 없습니다. 쓰는 동안 케이블과 전원을 안정적으로 유지하십시오.
 
 > [!TIP]
-> One-click install also checks and prepares the drivers at the start. Doing this step separately first means any driver problem shows up before anything is written.
+> 원클릭 설치도 시작할 때 드라이버를 확인하고 준비합니다. 이 단계를 먼저 따로 해두면 드라이버 문제가 무언가를 쓰기 전에 드러납니다.
 
-**macOS:** no driver installation is needed.
-- Close Photos, Image Capture and anything else that might be using the camera's card.
-- On **连接与驱动**, click **准备 USB 服务连接 (Prepare USB service connection)**.
-- Every camera operation opens a Terminal window. Type your **Mac login password** there so the app can take over USB through sudo. The app never reads or stores the password; closing the window before typing it cancels the camera operation.
+**macOS:** 드라이버 설치가 필요 없습니다.
+- 사진, 이미지 캡처 등 카메라 카드를 사용할 수 있는 앱을 모두 닫으십시오.
+- **连接与驱动 (연결 및 드라이버)** 에서 **准备 USB 服务连接 (USB 서비스 연결 준비)** 를 클릭합니다.
+- 카메라 작업을 할 때마다 터미널 창이 열립니다. 앱이 sudo로 USB를 넘겨받을 수 있도록 여기에 **Mac 로그인 암호**를 입력하십시오. 앱은 암호를 읽거나 저장하지 않으며, 입력하기 전에 창을 닫으면 카메라 작업이 취소됩니다.
 
-### Driver errors: uninstall, then reinstall
+### 드라이버 오류: 제거 후 재설치
 
-The driver state may be wrong if any of these happen:
-- Step 1 fails, or reports that `0336` appeared but its interface couldn't be opened.
-- You previously installed another driver with Zadig or a similar tool.
-- Windows keeps recognizing the camera incorrectly after you connect it.
+다음 중 하나라도 해당하면 드라이버 상태가 잘못되었을 수 있습니다.
+- 1단계가 실패하거나, `0336`은 나타났지만 인터페이스를 열 수 없다고 보고된 경우.
+- 이전에 Zadig 같은 도구로 다른 드라이버를 설치한 경우.
+- 카메라를 연결한 뒤 Windows가 계속 잘못 인식하는 경우.
 
-In that case, **uninstall first, then reinstall with Step 1**:
+이럴 때는 **먼저 제거한 다음 1단계로 다시 설치하십시오.**
 
-1. On **连接与驱动**, click **卸载相机驱动，恢复 Windows 默认连接 (Uninstall camera driver, restore Windows default)**. Confirm, and allow administrator permission in the Windows prompt.
-   - Only third-party drivers for Sony `054C:0E8A` and `054C:0336` are removed. Other devices are untouched, and the camera firmware is not modified.
-   - The driver packages are backed up to the job folder before removal.
-2. Follow the log:
-   - Usually: **unplug USB and plug it back in using Mass Storage mode**, so Windows rebinds its default driver.
-   - If the log says Windows needs a restart, restart the computer (the app never restarts it for you).
-3. Go back to [Step 1](#step-1-install-the-drivers-windows) and click **准备两阶段驱动并测试连接** again.
+1. **连接与驱动 (연결 및 드라이버)** 에서 **卸载相机驱动，恢复 Windows 默认连接 (카메라 드라이버 제거, Windows 기본 연결 복원)** 을 클릭합니다. 확인을 누르고 Windows 창에서 관리자 권한을 허용하십시오.
+   - Sony `054C:0E8A`와 `054C:0336`의 서드파티 드라이버만 제거됩니다. 다른 장치는 건드리지 않으며, 카메라 펌웨어도 수정되지 않습니다.
+   - 드라이버 패키지는 제거 전에 작업 폴더에 백업됩니다.
+2. 로그를 따르십시오.
+   - 일반적으로: **USB를 뽑았다가 대용량 저장장치 모드로 다시 꽂아** Windows가 기본 드라이버를 다시 연결하게 합니다.
+   - 로그에 Windows 재시작이 필요하다고 나오면 컴퓨터를 재시작하십시오(앱은 직접 재시작하지 않습니다).
+3. [1단계](#1단계-드라이버-설치-windows)로 돌아가 **准备两阶段驱动并测试连接** 을 다시 클릭합니다.
 
-If it still fails, try another cable and a USB port on the back of the computer, and run **检测 USB 连接稳定性（只读）** to narrow it down. If that doesn't help, click **导出诊断包 (Export diagnostics)** at the bottom of the window and share the bundle in the community group.
+그래도 실패하면 다른 케이블과 컴퓨터 뒷면의 USB 포트를 사용해 보고, **检测 USB 连接稳定性（只读）** 를 실행해 원인을 좁혀 보십시오. 그래도 해결되지 않으면 창 하단의 **导出诊断包 (진단 패키지 내보내기)** 를 클릭하고 커뮤니티 그룹에 공유하십시오.
 
-### Still failing: install with Zadig
+### 그래도 안 될 때: Zadig로 설치
 
-On computers where the app's automatic driver install fails, installing the driver by hand with [Zadig](https://zadig.akeo.ie/) usually works. Nothing is written to the camera; this only changes which driver this computer uses for the camera's two USB identities.
+앱의 자동 드라이버 설치가 실패하는 컴퓨터에서는 [Zadig](https://zadig.akeo.ie/)로 드라이버를 직접 설치하면 대개 해결됩니다. 카메라에는 아무것도 쓰지 않으며, 이 컴퓨터가 카메라의 두 USB 식별자에 어떤 드라이버를 쓸지만 바꿉니다.
 
-On the app's **高级设置 (Advanced settings)** page, the **用 Zadig 手动安装驱动（自动失败时） (Install with Zadig)** button sits next to **准备两阶段驱动并测试连接（自动） (automatic)** and opens these same steps with a Zadig download link.
+앱의 **高级设置 (고급 설정)** 페이지에서 **准备两阶段驱动并测试连接（自动）(자동)** 옆에 있는 **用 Zadig 手动安装驱动（自动失败时）(Zadig로 수동 설치)** 버튼을 누르면 Zadig 다운로드 링크와 함께 아래와 같은 절차가 열립니다.
 
-**First: the camera has two USB identities, and both need a driver**
+**먼저: 카메라에는 USB 식별자가 두 개 있으며, 둘 다 드라이버가 필요합니다**
 
-| Stage | Name in Zadig | USB ID | When it appears |
+| 단계 | Zadig에 표시되는 이름 | USB ID | 나타나는 시점 |
 | --- | --- | --- | --- |
-| Normal connection | `ILCE-7CM2` | `054C` `0E8A` | Camera on, Mass Storage selected, plugged in |
-| Service mode | `Sony USB Device` | `054C` `0336` | Only after the app authenticates; the camera usually shows "Please check the connected device" |
+| 일반 연결 | `ILCE-7CM2` | `054C` `0E8A` | 카메라 전원 켜짐, 대용량 저장장치 선택, 연결됨 |
+| 서비스 모드 | `Sony USB Device` | `054C` `0336` | 앱이 인증한 이후에만. 카메라에 보통 "연결된 기기를 확인하십시오"가 표시됨 |
 
-**Prepare**
+**준비**
 
-1. Download the latest `zadig-x.x.exe` from the Zadig website (a single file, nothing to install).
-2. Close this app completely.
-3. Switch the camera on and set USB connection to **Mass Storage** in its menu. Connect it directly with a data cable: no hub, and on a desktop PC use a port on the back.
+1. Zadig 웹사이트에서 최신 `zadig-x.x.exe`를 내려받습니다(단일 파일이라 설치할 것이 없습니다).
+2. 이 앱을 완전히 종료합니다.
+3. 카메라를 켜고 메뉴에서 USB 연결을 **대용량 저장장치(Mass Storage)** 로 설정합니다. 데이터 케이블로 직접 연결하십시오. 허브는 쓰지 말고, 데스크톱이라면 뒷면 포트를 사용하십시오.
 
-**Part 1: driver for `0E8A`**
+**1부: `0E8A`용 드라이버**
 
-1. Right-click Zadig and choose **Run as administrator**. If it asks about checking for updates, either answer is fine.
-2. In the **Options** menu, tick **List All Devices**. Without it the camera doesn't show up.
-3. Pick **`ILCE-7CM2`** in the drop-down at the top.
-4. **Check that the USB ID reads `054C` `0E8A`.** If it doesn't, you picked the wrong entry; try another. Don't change the driver of keyboards, mice, USB drives, network adapters or any other device.
-5. The current driver (for example `USBSTOR`) is left of the green arrow. In the driver box right of the arrow, use the up/down arrows to choose **libusbK**.
-6. Click the big **Replace Driver** button (it reads **Install Driver** when there is no driver yet). Wait 1–2 minutes until it says **The driver was installed successfully**.
-7. Afterwards the camera's drive letter disappears and the camera shows "Please check the connected device". Both are normal.
-8. Once installation ends, close Zadig. Unplug USB, turn the camera off, wait for its activity light to go out, remove the battery for at least one minute, then restart in Mass Storage mode and reconnect.
+1. Zadig를 마우스 오른쪽 버튼으로 클릭해 **관리자 권한으로 실행**을 선택합니다. 업데이트 확인을 물으면 어느 쪽을 선택해도 괜찮습니다.
+2. **Options** 메뉴에서 **List All Devices** 를 체크합니다. 체크하지 않으면 카메라가 표시되지 않습니다.
+3. 위쪽 드롭다운에서 **`ILCE-7CM2`** 를 선택합니다.
+4. **USB ID가 `054C` `0E8A`인지 확인하십시오.** 아니라면 잘못된 항목을 고른 것이니 다른 항목을 선택하십시오. 키보드, 마우스, USB 드라이브, 네트워크 어댑터 등 다른 장치의 드라이버는 바꾸지 마십시오.
+5. 현재 드라이버(예: `USBSTOR`)는 초록색 화살표 왼쪽에 표시됩니다. 화살표 오른쪽 드라이버 칸에서 위/아래 화살표로 **libusbK** 를 선택합니다.
+6. 큰 **Replace Driver** 버튼을 클릭합니다(드라이버가 아직 없으면 **Install Driver** 로 표시됩니다). **The driver was installed successfully** 가 나올 때까지 1~2분 기다립니다.
+7. 설치 후 카메라의 드라이브 문자가 사라지고 카메라에 "연결된 기기를 확인하십시오"가 표시됩니다. 둘 다 정상입니다.
+8. 설치가 끝나면 Zadig를 닫습니다. USB를 뽑고 카메라를 끈 뒤 액세스 램프가 꺼지기를 기다렸다가, 배터리를 최소 1분 동안 빼 두십시오. 그다음 대용량 저장장치 모드로 다시 켜고 다시 연결합니다.
 
-**Part 2: make `0336` appear, then give it a driver**
+**2부: `0336`이 나타나게 한 다음 드라이버 설치**
 
-1. Close Zadig. Open **安装驱动 (Install drivers)** in the app and click **准备两阶段驱动并测试连接 (Prepare drivers and test connection)**. Do not run both installers together.
-2. The app uses the `0E8A` driver you just installed and authenticates. The camera then becomes `Sony USB Device` (`054C 0336`).
-   - If the app installs the `0336` driver itself and the log says **“服务连接成功，驱动准备结束” (service connection succeeded, drivers ready)**, you're done; go to Part 3.
-   - The app prepares its installer before switching modes, installs automatically when `0336` appears and waits again for the interface. **No timed Install click is needed.**
-3. Only after the automatic task has failed and stopped, if `0336` remains present, open Zadig, enable **Options → List All Devices**, select **Sony USB Device**, confirm **054C 0336** and install **libusbK**.
-4. If `0336` has disappeared, preserve the log instead of repeatedly authenticating or racing two installers. Disappearance alone does not establish a return to `0E8A`.
+1. Zadig를 닫습니다. 앱에서 **安装驱动 (드라이버 설치)** 를 열고 **准备两阶段驱动并测试连接 (2단계 드라이버 준비 및 연결 테스트)** 를 클릭합니다. 두 설치 프로그램을 동시에 실행하지 마십시오.
+2. 앱이 방금 설치한 `0E8A` 드라이버를 사용해 인증합니다. 그러면 카메라가 `Sony USB Device` (`054C 0336`)로 바뀝니다.
+   - 앱이 `0336` 드라이버까지 직접 설치하고 로그에 **"服务连接成功，驱动准备结束" (서비스 연결 성공, 드라이버 준비 완료)** 가 표시되면 끝입니다. 3부로 넘어가십시오.
+   - 앱은 모드를 전환하기 전에 설치 프로그램을 준비하고, `0336`이 나타나면 자동으로 설치한 뒤 인터페이스를 다시 기다립니다. **타이밍에 맞춰 Install을 누를 필요가 없습니다.**
+3. 자동 작업이 실패하고 멈춘 뒤에도 `0336`이 남아 있는 경우에만 Zadig를 열고, **Options → List All Devices** 를 켠 다음 **Sony USB Device** 를 선택해 **054C 0336** 인지 확인하고 **libusbK** 를 설치하십시오.
+4. `0336`이 사라졌다면 인증을 반복하거나 두 설치 프로그램을 경쟁시키지 말고 로그를 보존하십시오. 사라졌다는 것만으로 `0E8A`로 돌아갔다고 볼 수는 없습니다.
 
-**Part 3: power-cycle and test again**
+**3부: 전원을 완전히 껐다 켜고 다시 테스트**
 
-1. Unplug USB, switch the camera off and **remove the battery for about a minute**. Put it back, switch on, select Mass Storage and reconnect.
-2. In this app click **准备两阶段驱动并测试连接** again. Once the log says **“服务连接成功，驱动准备结束”**, continue with [Step 3: First Trust and pre-flash settings](#step-3-first-trust-and-pre-flash-settings).
+1. USB를 뽑고 카메라를 끈 뒤 **배터리를 1분 정도 빼 두십시오.** 다시 넣고 켠 다음 대용량 저장장치를 선택해 다시 연결합니다.
+2. 앱에서 **准备两阶段驱动并测试连接** 을 다시 클릭합니다. 로그에 **"服务连接成功，驱动准备结束"** 이 표시되면 [3단계: 최초 신뢰 등록 및 플래싱 전 설정](#3단계-최초-신뢰-등록-및-플래싱-전-설정)으로 넘어가십시오.
 
-**Check the result:** Windows Device Manager should show a **libusbK USB Devices** category containing `ILCE-7CM2`, and `Sony USB Device` once the `0336` driver is installed.
+**결과 확인:** Windows 장치 관리자에 **libusbK USB Devices** 항목이 생기고 그 안에 `ILCE-7CM2`가 있어야 하며, `0336` 드라이버가 설치되면 `Sony USB Device`도 표시됩니다.
 
-**Problems**
+**문제가 생기면**
 
-- **libusbK fails to install:** run Zadig as administrator again. If it still fails, choose **WinUSB** instead. The app works with WinUSB, libusbK or libusb0.
-- **The camera isn't in the drop-down:** make sure **List All Devices** is ticked, the camera is on in Mass Storage mode, and try another data cable.
-- **To restore computer drivers:** click **卸载相机驱动，恢复 Windows 默认连接 (Uninstall camera driver)** on the driver page. Exact-camera third-party packages are backed up before removal. Removing computer drivers cannot guarantee that a camera still reporting `0336` will return to `0E8A`.
-- **Macs need no driver.**
+- **libusbK 설치 실패:** Zadig를 관리자 권한으로 다시 실행하십시오. 그래도 실패하면 **WinUSB** 를 선택하십시오. 앱은 WinUSB, libusbK, libusb0 모두에서 작동합니다.
+- **드롭다운에 카메라가 없음:** **List All Devices** 가 체크되어 있는지, 카메라가 대용량 저장장치 모드로 켜져 있는지 확인하고 다른 데이터 케이블을 사용해 보십시오.
+- **컴퓨터 드라이버를 되돌리려면:** 드라이버 페이지에서 **卸载相机驱动，恢复 Windows 默认连接 (카메라 드라이버 제거)** 를 클릭하십시오. 이 카메라 전용 서드파티 패키지는 제거 전에 백업됩니다. 컴퓨터의 드라이버를 제거한다고 해서 `0336`으로 인식되고 있는 카메라가 `0E8A`로 돌아간다는 보장은 없습니다.
+- **Mac은 드라이버가 필요 없습니다.**
 
-### Step 2: Generate firmware
+### 2단계: 펌웨어 생성
 
-1. In **生成固件 (Generate firmware)**, select the official **ILCE-7CM2 2.01 `BODYDATA.DAT`** obtained from Sony.
-2. Select FL2/FL3, looks, sound, Vertical Display and other desired features. Use the default six looks or your own `.a7look` files; sound can use the default material or your own audio.
-3. Choose the save folder; the SD card root is supported. A successful build produces `BODYDATA.DAT`. Existing build files with the same name are replaced; unrelated files stay untouched.
-4. Safely eject the SD card containing that file, put it in the camera, and continue with trust and settings below.
+1. **生成固件 (펌웨어 생성)** 에서 Sony에서 받은 공식 **ILCE-7CM2 2.01 `BODYDATA.DAT`** 를 선택합니다.
+2. FL2/FL3, 룩, 소리, 세로 표시 등 원하는 기능을 선택합니다. 기본 룩 6개나 직접 만든 `.a7look` 파일을 쓸 수 있고, 소리는 기본 소재나 직접 준비한 오디오를 쓸 수 있습니다.
+3. 저장 폴더를 선택합니다. SD 카드 루트도 지원합니다. 생성에 성공하면 `BODYDATA.DAT`가 만들어집니다. 같은 이름의 기존 생성 파일은 교체되며, 관련 없는 파일은 건드리지 않습니다.
+4. 그 파일이 든 SD 카드를 안전하게 꺼내 카메라에 넣고, 아래의 신뢰 등록과 설정을 계속 진행합니다.
 
-### Step 3: First Trust and pre-flash settings
+### 3단계: 최초 신뢰 등록 및 플래싱 전 설정
 
-1. Start the camera normally and connect USB in Mass Storage mode.
-2. On first use, install the body public key in **首次授信 (First Trust)**. Skip this if trust is already installed. Keep the original trust recovery record saved by the tool.
-3. Write this build's selected feature settings over USB and wait for the app to confirm that reading and writing have ended.
-4. **Unplug USB, keep the camera on, and start the firmware update from the camera menu immediately.** Do not switch off or remove the battery first; if you restarted, write the settings again.
+1. 카메라를 정상적으로 켜고 대용량 저장장치 모드로 USB를 연결합니다.
+2. 처음 사용할 때는 **首次授信 (최초 신뢰 등록)** 에서 바디 공개키를 설치합니다. 이미 신뢰가 설치되어 있다면 건너뛰십시오. 도구가 저장한 원본 신뢰 복구 기록은 보관해 두십시오.
+3. 이번 빌드에서 선택한 기능 설정을 USB로 쓰고, 앱이 읽기와 쓰기가 끝났다고 확인해 줄 때까지 기다립니다.
+4. **USB를 뽑고, 카메라를 켠 상태 그대로 즉시 카메라 메뉴에서 펌웨어 업데이트를 시작하십시오.** 먼저 전원을 끄거나 배터리를 빼지 마십시오. 재시작했다면 설정을 다시 써야 합니다.
 
-### Step 4: Card update and checks
+### 4단계: 카드 업데이트 및 확인
 
-Follow the camera's update instructions and keep power connected throughout the update. After a normal start, check the selected features: custom look colors, names and icons, FL2/FL3, selected shutter audio and rotated shooting information. Shutter audio also depends on the camera's Audio Signals setting.
+카메라의 업데이트 안내를 따르고, 업데이트하는 동안 전원을 계속 유지하십시오. 정상적으로 부팅된 후 선택한 기능을 확인하십시오: 커스텀 룩의 색상·이름·아이콘, FL2/FL3, 선택한 셔터음, 회전된 촬영 정보. 셔터음은 카메라의 오디오 신호(Audio Signals) 설정에도 영향을 받습니다.
 
-The six default looks are:
+기본 룩 6개는 다음과 같습니다.
 
-| Slot | 1 | 2 | 3 | 4 | 5 | 6 |
+| 슬롯 | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Look | Classic Negative (NC) | Classic Chrome (CC) | Nostalgic Negative (NN) | Astia (AS) | Ricoh Positive Film (RP) | Ricoh Negative Film (RN) |
+| 룩 | 클래식 네거티브 (NC) | 클래식 크롬 (CC) | 노스탤직 네거티브 (NN) | 아스티아 (AS) | 리코 포지티브 필름 (RP) | 리코 네거티브 필름 (RN) |
 
-## Using each feature on its own
+## 기능별 개별 사용
 
 ### FL2 / FL3
 
-Choose whether to include FL2/FL3 in **生成固件 (Generate firmware)**, then write settings and update from the card using the installation guide.
+**生成固件 (펌웨어 생성)** 에서 FL2/FL3 포함 여부를 선택한 뒤, 설치 가이드에 따라 설정을 쓰고 카드로 업데이트합니다.
 
-### Custom Creative Looks
+### 커스텀 크리에이티브 룩
 
-Select target slots, `.a7look` files and camera names on the looks page, then apply the changes. Unselected slots stay unchanged. Full icon-bearing A7Look /2 files are supported. After saving, follow the cold-reload instructions and check colors, names and icons.
+룩 페이지에서 대상 슬롯, `.a7look` 파일, 카메라에 표시할 이름을 선택하고 변경 사항을 적용합니다. 선택하지 않은 슬롯은 그대로 유지됩니다. 아이콘이 포함된 완전한 A7Look /2 파일을 지원합니다. 저장한 뒤 콜드 리로드 안내를 따르고 색상, 이름, 아이콘을 확인하십시오.
 
-The converter produces A7Look and DCP from a DCP or CUBE. For CUBE files, select the actual input and output spaces, including supported Log spaces such as S-Log3 and V-Log; see [LUT formats and color spaces](docs/en/lut-formats.md). The Lightroom plugin matches registered DCPs by the shooting slot without changing RAW data.
+변환기는 DCP 또는 CUBE에서 A7Look과 DCP를 만듭니다. CUBE 파일은 실제 입력·출력 색공간을 선택하십시오. S-Log3, V-Log 등 지원되는 Log 색공간도 포함됩니다. [LUT 형식과 색공간](docs/en/lut-formats.md)을 참고하십시오. Lightroom 플러그인은 촬영 슬롯을 기준으로 등록된 DCP를 매칭하며, RAW 데이터는 변경하지 않습니다.
 
-### Shutter speaker sounds
+### 셔터 스피커 소리
 
-1. Turn mechanical and electronic speaker sounds on/off separately. Each switch preserves the other side and saved custom audio; neither changes the shutter type. The mechanical mechanism still makes a physical sound.
-2. Choose an audio or video file, set the **start** and **length** (0.01–2 s), then click **转换所选片段 (Convert selected clip)**. This runs on the computer only.
-3. Optionally adjust the volume with **−3 dB / +3 dB / 还原转换时音量 (reset to converted volume)**.
-4. In the shared custom-audio entry, select **只修改机械 / 只修改电子 / 机械和电子都修改** (mechanical only / electronic only / both), then **保存到所选快门** (Save to selected shutter). Saving enables the selected sound and preserves the other side's switch/audio. Cold-reload as instructed.
-5. **相机内临时试听 (Temporary in-camera audition)** is optional and uses electronic capture. Keep the camera on, unplug USB and take a test shot, then reconnect to save. Mechanical custom audio plays in the opening phase, with a silent closing segment to avoid playing the same clip twice.
-6. **移除全部自定义音效，关闭电子快门音效** removes both custom sounds and disables electronic speaker sound, retaining the mechanical switch. The global Audio Signals setting can still suppress playback; the tool does not change it automatically.
+1. 기계식과 전자식 스피커 소리를 각각 켜고 끕니다. 각 스위치는 다른 쪽 설정과 저장된 커스텀 오디오를 유지하며, 셔터 방식은 바꾸지 않습니다. 기계식 셔터는 물리적인 소리가 여전히 납니다.
+2. 오디오나 영상 파일을 선택하고 **시작** 위치와 **길이**(0.01~2초)를 정한 다음 **转换所选片段 (선택 구간 변환)** 을 클릭합니다. 이 작업은 컴퓨터에서만 진행됩니다.
+3. 필요하면 **−3 dB / +3 dB / 还原转换时音量 (변환 시 볼륨으로 되돌리기)** 로 볼륨을 조정합니다.
+4. 공용 커스텀 오디오 항목에서 **只修改机械 / 只修改电子 / 机械和电子都修改** (기계식만 / 전자식만 / 둘 다)를 선택한 뒤 **保存到所选快门** (선택한 셔터에 저장)을 누릅니다. 저장하면 선택한 소리가 켜지고, 다른 쪽의 스위치와 오디오는 유지됩니다. 안내에 따라 콜드 리로드하십시오.
+5. **相机内临时试听 (카메라에서 임시 미리 듣기)** 는 선택 사항이며 전자 셔터로 촬영합니다. 카메라를 켠 채로 USB를 뽑고 시험 촬영을 한 다음, 다시 연결해 저장하십시오. 기계식 커스텀 오디오는 셔터가 열리는 구간에서 재생되며, 같은 소리가 두 번 나지 않도록 닫히는 구간은 무음으로 처리됩니다.
+6. **移除全部自定义音效，关闭电子快门音效** (모든 커스텀 효과음 제거, 전자 셔터음 끄기)는 두 커스텀 소리를 모두 지우고 전자식 스피커 소리를 끄며, 기계식 스위치는 유지합니다. 전역 오디오 신호 설정이 여전히 재생을 막을 수 있으며, 도구는 이 설정을 자동으로 바꾸지 않습니다.
 
-### Vertical Display
+### 세로 표시 (Vertical Display)
 
-Include portrait resources when generating firmware and enable Vertical Display in the pre-flash settings. Shooting information and icons rotate when the camera is held vertically; the full MENU does not. No in-camera Vertical Display switch is added.
+펌웨어를 생성할 때 세로 리소스를 포함하고, 플래싱 전 설정에서 세로 표시를 켜십시오. 카메라를 세로로 들면 촬영 정보와 아이콘이 회전하지만, 전체 MENU는 회전하지 않습니다. 카메라 안에 세로 표시 전환 스위치가 추가되지는 않습니다.
 
-### Restore factory functions
+### 공장 기능 복원
 
-1. In **一键恢复 (Recovery)**, generate a stock-content recovery package from official **2.01 `BODYDATA.DAT`**. Both the body content and version header are **2.01**.
-2. Over USB or configured SSH, set the upgrade version to **2.00**. This prepares version metadata; it does not restore firmware by itself.
-3. Once reading and writing have ended, follow the app's instructions, put the recovery `BODYDATA.DAT` in the SD root and start the update manually from the camera menu.
+1. **一键恢复 (원클릭 복구)** 에서 공식 **2.01 `BODYDATA.DAT`** 로 순정 내용의 복구 패키지를 생성합니다. 바디 내용과 버전 헤더 모두 **2.01** 입니다.
+2. USB 또는 설정된 SSH로 업그레이드 버전을 **2.00** 으로 설정합니다. 이는 버전 메타데이터를 준비하는 것일 뿐, 그 자체로 펌웨어를 복원하지는 않습니다.
+3. 읽기와 쓰기가 끝나면 앱의 안내에 따라 복구용 `BODYDATA.DAT`를 SD 카드 루트에 넣고, 카메라 메뉴에서 직접 업데이트를 시작합니다.
 
-To flash Sony-signed firmware directly, also restore the original same-body public key from **首次授信 (First Trust)** or **高级设置 (Advanced settings)**. Changing the version alone does not restore trust.
+Sony 서명 펌웨어를 바로 플래싱하려면 **首次授信 (최초 신뢰 등록)** 또는 **高级设置 (고급 설정)** 에서 같은 바디의 원본 공개키도 복원해야 합니다. 버전만 바꾼다고 신뢰가 복원되지는 않습니다.
 
-## Troubleshooting
+## 문제 해결
 
-| Symptom | What to do |
+| 증상 | 조치 |
 | --- | --- |
-| Camera shows "Please check the connected device" | Normal. Follow the app's log. |
-| `054C:0E8A` not found | The camera isn't in Mass Storage mode, or the cable can't carry data. Fix it and replug. |
-| `0336` never appears | The app cools down and retries automatically, up to 3 times. If it still fails, see [Driver errors](#driver-errors-uninstall-then-reinstall) or [install with Zadig](#still-failing-install-with-zadig). |
-| After authentication the camera jumps to playback and `0336` never appears | Try a USB 2.0 port on the computer (or a USB 2.0 cable or hub). On some computers the camera won't enter service mode over a USB 3 high-speed link. |
-| `0336` appears but its interface can't be opened | A driver problem. Uninstall and reinstall the driver; don't keep clicking install. |
-| Install or restore was interrupted | **Stop and export diagnostics first.** Continue only when the app explicitly shows a reload/verification checkpoint and follow that phase's instructions. Do not restart installation or recovery after an unknown outcome. Confirmed completed program writes are not replayed. |
-| App reports an unknown result or asks for review | **Don't retry the write.** Click **导出诊断包 (Export diagnostics)** and share it in the community group. |
-| No shutter sound | Check that Audio Signals is on in the camera menu. |
-| Look colors differ slightly from the DCP | Expected: the in-camera table is a fitted approximation. |
-| Terminal asks for a password on a Mac | Enter your Mac login password; it's used by sudo to take over USB. |
+| 카메라에 "연결된 기기를 확인하십시오"가 표시됨 | 정상입니다. 앱의 로그를 따르십시오. |
+| `054C:0E8A`를 찾을 수 없음 | 카메라가 대용량 저장장치 모드가 아니거나, 케이블이 데이터 전송을 지원하지 않습니다. 수정한 뒤 다시 연결하십시오. |
+| `0336`이 끝내 나타나지 않음 | 앱이 잠시 대기한 뒤 자동으로 최대 3회 재시도합니다. 그래도 실패하면 [드라이버 오류](#드라이버-오류-제거-후-재설치) 또는 [Zadig로 설치](#그래도-안-될-때-zadig로-설치)를 참고하십시오. |
+| 인증 후 카메라가 재생 화면으로 넘어가고 `0336`이 나타나지 않음 | 컴퓨터의 USB 2.0 포트(또는 USB 2.0 케이블이나 허브)를 사용해 보십시오. 일부 컴퓨터에서는 USB 3 고속 연결에서 카메라가 서비스 모드로 들어가지 않습니다. |
+| `0336`은 나타나지만 인터페이스를 열 수 없음 | 드라이버 문제입니다. 드라이버를 제거하고 재설치하십시오. 설치를 계속 누르지 마십시오. |
+| 설치나 복원이 중단됨 | **멈추고 먼저 진단 패키지를 내보내십시오.** 앱이 리로드/검증 체크포인트를 명시적으로 표시할 때만 해당 단계의 안내에 따라 계속하십시오. 결과를 알 수 없는 상태에서는 설치나 복구를 다시 시작하지 마십시오. 완료가 확인된 프로그램 쓰기는 다시 실행되지 않습니다. |
+| 앱이 알 수 없는 결과를 보고하거나 검토를 요청함 | **쓰기를 재시도하지 마십시오.** **导出诊断包 (진단 패키지 내보내기)** 를 클릭해 커뮤니티 그룹에 공유하십시오. |
+| 셔터음이 나지 않음 | 카메라 메뉴에서 오디오 신호가 켜져 있는지 확인하십시오. |
+| 룩 색상이 DCP와 약간 다름 | 예상된 현상입니다. 카메라 내부 테이블은 피팅된 근사치입니다. |
+| Mac에서 터미널이 암호를 요구함 | Mac 로그인 암호를 입력하십시오. sudo가 USB를 넘겨받는 데 사용합니다. |
 
-A diagnostic bundle contains device information and local paths, so review it before sharing it publicly. It never includes firmware, body calibration or photos.
+진단 패키지에는 기기 정보와 로컬 경로가 포함되어 있으니, 공개적으로 공유하기 전에 내용을 확인하십시오. 펌웨어, 바디 캘리브레이션, 사진은 절대 포함되지 않습니다.
 
-## Verification status
+## 검증 현황
 
-See the [changelog](docs/en/changelog.md) for physical test coverage, model results and outstanding checks for each version. Offline tests and file readback do not establish acceptance of every capture mode or body.
+버전별 실기 테스트 범위, 기종별 결과, 남은 확인 사항은 [변경 내역](docs/en/changelog.md)을 참고하십시오. 오프라인 테스트와 파일 되읽기는 모든 촬영 모드나 모든 바디에서의 검수를 의미하지 않습니다.
 
-## Command line and development
+## 명령줄 및 개발
 
-The interface covers everyday use. The original command-line tools remain for advanced users and development:
+일상적인 사용은 인터페이스로 충분합니다. 기존 명령줄 도구는 고급 사용자와 개발용으로 남아 있습니다.
 
-| Entry | Purpose |
+| 진입점 | 용도 |
 | --- | --- |
-| `python desktop.py` | Run the desktop app from source (64-bit Python 3.11; `pip install -r desktop-requirements.txt` first) |
-| `FL23.cmd` | Legacy FL2/FL3 command-line installer |
-| `python lut.py` | Legacy look import and single-slot restore |
-| `python recovery.py` | Full rollback from an original backup |
-| `python a7look_compile.py` | Offline DCP/CUBE → `.a7look` compiler |
+| `python desktop.py` | 소스에서 데스크톱 앱 실행 (64비트 Python 3.11, 먼저 `pip install -r desktop-requirements.txt` 실행) |
+| `FL23.cmd` | 기존 FL2/FL3 명령줄 설치 프로그램 |
+| `python lut.py` | 기존 룩 가져오기 및 단일 슬롯 복원 |
+| `python recovery.py` | 원본 백업으로 전체 롤백 |
+| `python a7look_compile.py` | 오프라인 DCP/CUBE → `.a7look` 컴파일러 |
 
-Offline tests (no camera access): `python -m pytest dev/desktop -q`. Architecture, build and packaging: [development guide](docs/en/development.md). Read [AGENTS.md](AGENTS.md) before letting an AI change the code.
+오프라인 테스트(카메라 접근 없음): `python -m pytest dev/desktop -q`. 아키텍처, 빌드, 패키징은 [개발 가이드](docs/en/development.md)를 참고하십시오. AI에게 코드 수정을 맡기기 전에 [AGENTS.md](AGENTS.md)를 읽으십시오.
 
-## Release history
+## 릴리스 내역
 
-Read the [changelog](docs/en/changelog.md) for version changes and [Releases](https://github.com/QAQLeonard/a7c2-tools/releases) for historical notes. Installers are provided only with the [latest release](https://github.com/QAQLeonard/a7c2-tools/releases/latest).
+버전별 변경 사항은 [변경 내역](docs/en/changelog.md)을, 과거 릴리스 노트는 [Releases](https://github.com/QAQLeonard/a7c2-tools/releases)를 참고하십시오. 설치 파일은 [최신 릴리스](https://github.com/QAQLeonard/a7c2-tools/releases/latest)에서만 제공됩니다.
 
-## Credits and licenses
+## 출처 및 라이선스
 
-Original project code in this distribution uses the unmodified standard [PolyForm Noncommercial License 1.0.0](LICENSE). All commercial use and profit-making are prohibited. Earlier versions and third-party material retain their original terms; see the [legacy MIT text](docs/licenses/project-legacy-MIT.txt). DCPs, reference looks and bundled third-party components keep their own licenses and attribution; see [notices](docs/en/notices.md). Fujifilm DCP references are credited to **门萨特里顿** and Ricoh references to **爸总林先森** on Xiaohongshu.
+이 배포본의 프로젝트 고유 코드는 수정하지 않은 표준 [PolyForm Noncommercial License 1.0.0](LICENSE)을 따릅니다. 모든 상업적 이용과 영리 행위를 금지합니다. 이전 버전과 제3자 자료는 원래 조건을 유지합니다. [기존 MIT 라이선스 원문](docs/licenses/project-legacy-MIT.txt)을 참고하십시오. DCP, 참조 룩, 함께 배포되는 제3자 구성 요소는 각자의 라이선스와 출처 표시를 유지합니다. [고지 사항](docs/en/notices.md)을 참고하십시오. 후지필름 DCP 레퍼런스는 샤오훙수의 **门萨特里顿**, 리코 레퍼런스는 **爸总林先森** 의 작업입니다.
 
-This is independent research, not affiliated with Sony, Fujifilm, Ricoh or Adobe. Look names imply neither endorsement nor exact color equivalence, and this tool is not a Sony-signed update.
+이 프로젝트는 독립 연구이며 Sony, Fujifilm, Ricoh, Adobe와 제휴 관계가 없습니다. 룩 이름은 보증이나 정확한 색상 일치를 의미하지 않으며, 이 도구는 Sony가 서명한 업데이트가 아닙니다.
 
-## Film look comparisons
+## 필름 룩 비교
 
 <details>
-<summary>Open the scene-by-scene comparison gallery</summary>
+<summary>장면별 비교 갤러리 열기</summary>
 
-Camera JPEGs, resized, arranged and labelled only; no exposure, white-balance or color edits. Capture settings vary, so these are visual examples rather than controlled measurements.
+카메라 JPEG를 크기 조정, 배치, 라벨 추가만 했으며 노출, 화이트 밸런스, 색상 보정은 하지 않았습니다. 촬영 설정이 컷마다 다르므로, 통제된 측정이 아니라 시각적 예시로 봐 주십시오.
 
-Each scene shows three separate comparison images in order: **ST / FL / FL2 / FL3**, **ST / NC / CC / NN**, **ST / E / GR Positive / GR Negative**. Read each grid top-left, top-right, bottom-left, bottom-right. NC = Classic Neg., CC = Classic Chrome, NN = Nostalgic Neg., E = Eterna; Astia is not included.
+각 장면은 세 장의 비교 이미지를 순서대로 보여 줍니다: **ST / FL / FL2 / FL3**, **ST / NC / CC / NN**, **ST / E / GR 포지티브 / GR 네거티브**. 각 격자는 왼쪽 위, 오른쪽 위, 왼쪽 아래, 오른쪽 아래 순서로 보십시오. NC = 클래식 네거티브, CC = 클래식 크롬, NN = 노스탤직 네거티브, E = 이터나이며, 아스티아는 포함되지 않았습니다.
 
-These images were captured with historical versions. Current looks have been refitted; the gallery illustrates the earlier results only.
+이 이미지들은 이전 버전으로 촬영했습니다. 현재 룩은 다시 피팅되었으므로, 갤러리는 이전 결과만 보여 줍니다.
 
-**01 · Drinks cabinet**
+**01 · 음료 진열장**
 
-![01 · Drinks cabinet — ST / FL / FL2 / FL3](docs/images/film-comparison/01_饮料柜/01-1_ST_FL_FL2_FL3.jpg)
+![01 · 음료 진열장 — ST / FL / FL2 / FL3](docs/images/film-comparison/01_饮料柜/01-1_ST_FL_FL2_FL3.jpg)
 
-![01 · Drinks cabinet — ST / NC / CC / NN](docs/images/film-comparison/01_饮料柜/01-2_ST_NC_CC_NN.jpg)
+![01 · 음료 진열장 — ST / NC / CC / NN](docs/images/film-comparison/01_饮料柜/01-2_ST_NC_CC_NN.jpg)
 
-![01 · Drinks cabinet — ST / Eterna / GR Positive / GR Negative](docs/images/film-comparison/01_饮料柜/01-3_ST_E_GR正片_GR负片.jpg)
+![01 · 음료 진열장 — ST / 이터나 / GR 포지티브 / GR 네거티브](docs/images/film-comparison/01_饮料柜/01-3_ST_E_GR正片_GR负片.jpg)
 
-**02 · Plants**
+**02 · 식물**
 
-![02 · Plants — ST / FL / FL2 / FL3](docs/images/film-comparison/02_绿植/02-1_ST_FL_FL2_FL3.jpg)
+![02 · 식물 — ST / FL / FL2 / FL3](docs/images/film-comparison/02_绿植/02-1_ST_FL_FL2_FL3.jpg)
 
-![02 · Plants — ST / NC / CC / NN](docs/images/film-comparison/02_绿植/02-2_ST_NC_CC_NN.jpg)
+![02 · 식물 — ST / NC / CC / NN](docs/images/film-comparison/02_绿植/02-2_ST_NC_CC_NN.jpg)
 
-![02 · Plants — ST / Eterna / GR Positive / GR Negative](docs/images/film-comparison/02_绿植/02-3_ST_E_GR正片_GR负片.jpg)
+![02 · 식물 — ST / 이터나 / GR 포지티브 / GR 네거티브](docs/images/film-comparison/02_绿植/02-3_ST_E_GR正片_GR负片.jpg)
 
-**03 · Counter**
+**03 · 카운터**
 
-![03 · Counter — ST / FL / FL2 / FL3](docs/images/film-comparison/03_柜台/03-1_ST_FL_FL2_FL3.jpg)
+![03 · 카운터 — ST / FL / FL2 / FL3](docs/images/film-comparison/03_柜台/03-1_ST_FL_FL2_FL3.jpg)
 
-![03 · Counter — ST / NC / CC / NN](docs/images/film-comparison/03_柜台/03-2_ST_NC_CC_NN.jpg)
+![03 · 카운터 — ST / NC / CC / NN](docs/images/film-comparison/03_柜台/03-2_ST_NC_CC_NN.jpg)
 
-![03 · Counter — ST / Eterna / GR Positive / GR Negative](docs/images/film-comparison/03_柜台/03-3_ST_E_GR正片_GR负片.jpg)
+![03 · 카운터 — ST / 이터나 / GR 포지티브 / GR 네거티브](docs/images/film-comparison/03_柜台/03-3_ST_E_GR正片_GR负片.jpg)
 
-**04 · Spiral staircase**
+**04 · 나선 계단**
 
-![04 · Spiral staircase — ST / FL / FL2 / FL3](docs/images/film-comparison/04_旋转楼梯/04-1_ST_FL_FL2_FL3.jpg)
+![04 · 나선 계단 — ST / FL / FL2 / FL3](docs/images/film-comparison/04_旋转楼梯/04-1_ST_FL_FL2_FL3.jpg)
 
-![04 · Spiral staircase — ST / NC / CC / NN](docs/images/film-comparison/04_旋转楼梯/04-2_ST_NC_CC_NN.jpg)
+![04 · 나선 계단 — ST / NC / CC / NN](docs/images/film-comparison/04_旋转楼梯/04-2_ST_NC_CC_NN.jpg)
 
-![04 · Spiral staircase — ST / Eterna / GR Positive / GR Negative](docs/images/film-comparison/04_旋转楼梯/04-3_ST_E_GR正片_GR负片.jpg)
+![04 · 나선 계단 — ST / 이터나 / GR 포지티브 / GR 네거티브](docs/images/film-comparison/04_旋转楼梯/04-3_ST_E_GR正片_GR负片.jpg)
 
-**05 · Bookshelves**
+**05 · 책장**
 
-![05 · Bookshelves — ST / FL / FL2 / FL3](docs/images/film-comparison/05_书架/05-1_ST_FL_FL2_FL3.jpg)
+![05 · 책장 — ST / FL / FL2 / FL3](docs/images/film-comparison/05_书架/05-1_ST_FL_FL2_FL3.jpg)
 
-![05 · Bookshelves — ST / NC / CC / NN](docs/images/film-comparison/05_书架/05-2_ST_NC_CC_NN.jpg)
+![05 · 책장 — ST / NC / CC / NN](docs/images/film-comparison/05_书架/05-2_ST_NC_CC_NN.jpg)
 
-![05 · Bookshelves — ST / Eterna / GR Positive / GR Negative](docs/images/film-comparison/05_书架/05-3_ST_E_GR正片_GR负片.jpg)
+![05 · 책장 — ST / 이터나 / GR 포지티브 / GR 네거티브](docs/images/film-comparison/05_书架/05-3_ST_E_GR正片_GR负片.jpg)
 
-**06 · Posters**
+**06 · 포스터**
 
-![06 · Posters — ST / FL / FL2 / FL3](docs/images/film-comparison/06_海报/06-1_ST_FL_FL2_FL3.jpg)
+![06 · 포스터 — ST / FL / FL2 / FL3](docs/images/film-comparison/06_海报/06-1_ST_FL_FL2_FL3.jpg)
 
-![06 · Posters — ST / NC / CC / NN](docs/images/film-comparison/06_海报/06-2_ST_NC_CC_NN.jpg)
+![06 · 포스터 — ST / NC / CC / NN](docs/images/film-comparison/06_海报/06-2_ST_NC_CC_NN.jpg)
 
-![06 · Posters — ST / Eterna / GR Positive / GR Negative](docs/images/film-comparison/06_海报/06-3_ST_E_GR正片_GR负片.jpg)
+![06 · 포스터 — ST / 이터나 / GR 포지티브 / GR 네거티브](docs/images/film-comparison/06_海报/06-3_ST_E_GR正片_GR负片.jpg)
 
 </details>
 
-## Acknowledgements
+## 감사의 말
 
-**Special thanks to [Michael (Hearts-Ace)](https://github.com/Hearts-Ace/sony-a7r5-custom-firmware).** Our color-fitting algorithms, response-modeling methods and related operator implementations are largely based on his research and code, adapted and further refined for the A7C II. His shared training tools, look resources and research materials, together with permission to use the relevant work, have provided a key foundation for this project’s color work.
+**[Michael (Hearts-Ace)](https://github.com/Hearts-Ace/sony-a7r5-custom-firmware)에게 특별히 감사드립니다.** 이 프로젝트의 색상 피팅 알고리즘, 응답 모델링 방법, 관련 연산자 구현은 대부분 그의 연구와 코드를 바탕으로 A7C II에 맞게 조정하고 다듬은 것입니다. 그가 공유한 학습 도구, 룩 리소스, 연구 자료, 그리고 관련 작업의 사용 허락은 이 프로젝트 색상 작업의 핵심 토대가 되었습니다.
 
-This is my first open-source project, and I never expected this much attention and support. Thank you, everyone.
+제 첫 오픈소스 프로젝트인데, 이렇게 많은 관심과 응원을 받을 줄은 몰랐습니다. 모두 감사합니다.
 
-- **Collaborators:** thanks to [@UzLung1435](https://github.com/UzLung1435) for the FL23 refactor, the USB compatibility fixes and the photo/movie curve routing ([#5](https://github.com/QAQLeonard/a7c2-tools/pull/5), [#6](https://github.com/QAQLeonard/a7c2-tools/pull/6)), and to everyone who opened issues, sent pull requests or shared ideas.
-- **Color:** thanks to **门萨特里顿** and **爸总林先森** on Xiaohongshu for the DCPs, and to the community members who helped fit and compare the color standards. The built-in looks wouldn't exist without you.
-- **Projects this work builds on and cites:**
-  - [Erlla/sony-a7m4-custom-firmware](https://github.com/Erlla/sony-a7m4-custom-firmware): A7 IV firmware customization, card updates and feature settings; a reference for this project's installation and resource adaptation.
-  - [happyfrog2026/a7m4-color-research](https://github.com/happyfrog2026/a7m4-color-research) and [a74-recovery-tools](https://github.com/happyfrog2026/a74-recovery-tools): color pipelines, custom look names/icons, playback markers, and backup/recovery research and tools.
-  - [Itinerary200/a7m4-lut](https://github.com/Itinerary200/a7m4-lut): a reference for LUT color-space conversion and compatible transfer curves.
-  - [SONY-FW/a7c2-re](https://github.com/SONY-FW/a7c2-re) and [chocotan/a7c2-qemu](https://github.com/chocotan/a7c2-qemu): A7C II boot-chain, updater, AP/CP and emulator research supporting low-level analysis and offline validation.
-  - [DavidBuchanan314/ILCE-7M4-RE](https://github.com/DavidBuchanan314/ILCE-7M4-RE): Sony camera boot, storage and Fastboot reverse engineering.
-  - [lzh2016zzz/a7cr-fl23-research](https://github.com/lzh2016zzz/a7cr-fl23-research): FL2/FL3 porting research on the A7CR, the starting point for this project's parameter, label and WBI methods.
-  - [MDHan/a7c2-fl23-macos](https://github.com/MDHan/a7c2-fl23-macos): the macOS take on the A7C II, the reference for identifying camera storage and claiming USB on a Mac.
-  - [ma1co/Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), [ma1co/fwtool.py](https://github.com/ma1co/fwtool.py) and [YuuLuo/a7c2-service-preload](https://github.com/YuuLuo/a7c2-service-preload): service-mode communication, firmware parsing and A7C II service-mode research.
-  - And thanks to every developer who cites, shares or builds on this project.
-- **Testers:** thanks to everyone who tested on their own cameras and patiently sent back logs. Every report made the tool safer.
-- **Everyone:** thanks to all who starred, shared and joined the community chats. You brought this project to 3.0.
+- **협업자:** FL23 리팩터링, USB 호환성 수정, 사진/동영상 커브 라우팅을 맡아 준 [@UzLung1435](https://github.com/UzLung1435) ([#5](https://github.com/QAQLeonard/a7c2-tools/pull/5), [#6](https://github.com/QAQLeonard/a7c2-tools/pull/6)), 그리고 이슈를 올리고 풀 리퀘스트를 보내고 아이디어를 나눠 준 모든 분께 감사드립니다.
+- **색상:** DCP를 제공해 준 샤오훙수의 **门萨特里顿** 과 **爸总林先森**, 그리고 색상 기준의 피팅과 비교를 도와준 커뮤니티 여러분께 감사드립니다. 여러분이 없었다면 내장 룩도 없었을 겁니다.
+- **이 작업이 기반으로 삼고 인용한 프로젝트:**
+  - [Erlla/sony-a7m4-custom-firmware](https://github.com/Erlla/sony-a7m4-custom-firmware): A7 IV 펌웨어 커스터마이징, 카드 업데이트, 기능 설정. 이 프로젝트의 설치 방식과 리소스 적용에 참고했습니다.
+  - [happyfrog2026/a7m4-color-research](https://github.com/happyfrog2026/a7m4-color-research), [a74-recovery-tools](https://github.com/happyfrog2026/a74-recovery-tools): 색상 파이프라인, 커스텀 룩 이름/아이콘, 재생 마커, 백업/복구 연구와 도구.
+  - [Itinerary200/a7m4-lut](https://github.com/Itinerary200/a7m4-lut): LUT 색공간 변환과 호환 전달 곡선의 참고 자료.
+  - [SONY-FW/a7c2-re](https://github.com/SONY-FW/a7c2-re), [chocotan/a7c2-qemu](https://github.com/chocotan/a7c2-qemu): 저수준 분석과 오프라인 검증을 뒷받침한 A7C II 부트 체인, 업데이터, AP/CP, 에뮬레이터 연구.
+  - [DavidBuchanan314/ILCE-7M4-RE](https://github.com/DavidBuchanan314/ILCE-7M4-RE): Sony 카메라의 부팅, 저장소, Fastboot 리버스 엔지니어링.
+  - [lzh2016zzz/a7cr-fl23-research](https://github.com/lzh2016zzz/a7cr-fl23-research): A7CR의 FL2/FL3 이식 연구. 이 프로젝트의 파라미터, 라벨, WBI 방식의 출발점입니다.
+  - [MDHan/a7c2-fl23-macos](https://github.com/MDHan/a7c2-fl23-macos): A7C II의 macOS 버전. Mac에서 카메라 저장소를 식별하고 USB를 넘겨받는 방법의 참고 자료입니다.
+  - [ma1co/Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE), [ma1co/fwtool.py](https://github.com/ma1co/fwtool.py), [YuuLuo/a7c2-service-preload](https://github.com/YuuLuo/a7c2-service-preload): 서비스 모드 통신, 펌웨어 분석, A7C II 서비스 모드 연구.
+  - 그리고 이 프로젝트를 인용하고, 공유하고, 발전시켜 준 모든 개발자분께 감사드립니다.
+- **테스터:** 자신의 카메라로 테스트하고 끈기 있게 로그를 보내 준 모든 분께 감사드립니다. 보고 하나하나가 도구를 더 안전하게 만들었습니다.
+- **모든 분께:** 스타를 눌러 주고, 공유하고, 커뮤니티 채팅에 참여해 준 모든 분께 감사드립니다. 여러분 덕분에 이 프로젝트가 3.0까지 올 수 있었습니다.
 
-## Sponsor
+## 후원
 
-If this project helped you, you're welcome to buy me a coffee ☕. Sponsoring is entirely optional, unlocks nothing, and the project will stay free and open source.
+이 프로젝트가 도움이 되었다면 커피 한 잔 ☕ 사 주시면 감사하겠습니다. 후원은 전적으로 선택 사항이며 아무 기능도 추가로 열리지 않고, 프로젝트는 앞으로도 무료 오픈소스로 유지됩니다.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/images/sponsor/wechat.png" alt="WeChat Pay QR code" width="200"><br>WeChat Pay</td>
-    <td align="center"><img src="docs/images/sponsor/alipay.png" alt="Alipay QR code" width="200"><br>Alipay</td>
-    <td align="center"><img src="docs/images/sponsor/usdt-bep20.png" alt="USDT (BEP20) QR code" width="200"><br>USDT (BEP20)</td>
+    <td align="center"><img src="docs/images/sponsor/wechat.png" alt="WeChat Pay QR 코드" width="200"><br>WeChat Pay</td>
+    <td align="center"><img src="docs/images/sponsor/alipay.png" alt="Alipay QR 코드" width="200"><br>Alipay</td>
+    <td align="center"><img src="docs/images/sponsor/usdt-bep20.png" alt="USDT (BEP20) QR 코드" width="200"><br>USDT (BEP20)</td>
   </tr>
 </table>
 
-**USDT address** (USDT on **BNB Smart Chain / BEP20** only):
+**USDT 주소** (**BNB Smart Chain / BEP20** 의 USDT만 가능):
 
 ```text
 0xbf0b2900f7a45a029a42013b90911f796735a753
 ```
 
 > [!WARNING]
-> Send USDT over BEP20 only. Other networks or tokens may be lost, and please don't send NFTs to this address.
+> USDT는 BEP20으로만 보내십시오. 다른 네트워크나 토큰으로 보내면 분실될 수 있으며, 이 주소로 NFT를 보내지 마십시오.
